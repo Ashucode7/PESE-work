@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashutosh Rathour - Communication Skills E-Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f766e 0%, #0891b2 50%, #06b6d4 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, #a8edea);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text .info-card {
+            padding: 40px;
+        }
+
+        .name {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .details {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin: 25px 0 30px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 15px 35px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-image-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37),
+                        0 0 50px rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .glass-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5),
+                        0 0 70px rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-card {
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            text-align: center;
+            padding: 40px 20px;
+            cursor: pointer;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .takeaway-card {
+            padding: 35px;
+        }
+
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .unit-header h3 {
+            font-size: 1.5rem;
+            color: #a8edea;
+        }
+
+        .hours {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .takeaway-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .takeaway-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .takeaway-card li {
+            padding: 10px 0 10px 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+        }
+
+        .takeaway-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #a8edea;
+            font-weight: bold;
+        }
+
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            padding: 40px 0;
+        }
+
+        .footer-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer-card p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(102, 126, 234, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.3rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-container {
+                padding: 15px 20px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .name {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .takeaways-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .nav-container {
+                padding: 12px 20px;
+            }
+
+            .nav-logo .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                width: 80%;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .details {
+                font-size: 1rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .glass-card {
+                padding: 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .glass-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Ashutosh Rathour</span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#takeaways">Takeaways</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="glass-card info-card">
+                        <h1 class="name">ASHUTOSH RATHOUR</h1>
+                        <p class="details">B.Tech CSE – Semester 3</p>
+                        <p class="details">Graphic Era Hill University</p>
+                        <p class="details">Section A1</p>
+                        <p class="details">Roll No: 16</p>
+                        <p class="details">University Roll No: 2418368</p>
+                        <p class="subtitle">Welcome to my E-Portfolio for the Communication Skills Course.</p>
+                        <div class="hero-buttons">
+                            <a href="#about" class="glass-btn">About Me</a>
+                            <a href="#takeaways" class="glass-btn">Key Takeaways</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="glass-image-container">
+                        <img src="ashutosh.jpeg" alt="Ashutosh Rathour">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="glass-card about-card">
+                <p>I am a B.Tech CSE student, and this e-portfolio represents my learning journey in the Communication Skills course. Throughout this subject, I developed essential skills such as self-introduction, presentation techniques, public speaking, SWOC analysis, and effective communication. This portfolio highlights my growth, reflections, and key takeaways.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="glass-card skill-card">
+                    <h3>C++</h3>
+                </div>
+                <div class="glass-card skill-card">
+                    <h3>HTML</h3>
+                </div>
+                <div class="glass-card skill-card">
+                    <h3>CSS</h3>
+                </div>
+                <div class="glass-card skill-card">
+                    <h3>Python</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="takeaways" class="takeaways-section">
+        <div class="container">
+            <h2 class="section-title">Key Takeaways</h2>
+            <div class="takeaways-grid">
+                <div class="glass-card takeaway-card">
+                    <div class="unit-header">
+                        <h3>UNIT 1</h3>
+                        <span class="hours">6 Hours</span>
+                    </div>
+                    <h4>SWOC Analysis</h4>
+                    <ul>
+                        <li>I understood the process of recognizing my own Strengths, Weaknesses, Opportunities, and Challenges in a structured way.</li>
+                        <li>I conducted a personal SWOC assessment to pinpoint areas that need improvement and those that can be enhanced further.</li>
+                        <li>I realized that deeper self-awareness is a key step in shaping both personal and professional development plans.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card takeaway-card">
+                    <div class="unit-header">
+                        <h3>UNIT 2</h3>
+                        <span class="hours">7 Hours</span>
+                    </div>
+                    <h4>Self Introduction I</h4>
+                    <ul>
+                        <li>I learned to organize and express my accomplishments clearly and confidently, introduce myself authentically, and refine both verbal and non-verbal communication skills.</li>
+                        <li>I listed my academic and extracurricular achievements, linked them to specific skills, and practiced self-introduction through recorded presentations to build comfort in public speaking and personal branding.</li>
+                        <li>Revisiting past achievements boosted my confidence, clarified my strengths, and improved my ability to present myself effectively.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card takeaway-card">
+                    <div class="unit-header">
+                        <h3>UNIT 3</h3>
+                        <span class="hours">8 Hours</span>
+                    </div>
+                    <h4>Presentation Skills I</h4>
+                    <ul>
+                        <li>I learned how to craft presentations that effectively capture attention and convey ideas with purpose. I understood the importance of analyzing the audience, organizing content logically, and using body language to enhance message delivery.</li>
+                        <li>I implemented these skills by creating and delivering presentations on various real-world topics, experimenting with visuals, storytelling, and tone to make my delivery more engaging and impactful.</li>
+                        <li>I observed that with proper planning and audience awareness, my confidence, clarity, and persuasive power during presentations improved significantly, making my communication more professional and effective.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card takeaway-card">
+                    <div class="unit-header">
+                        <h3>UNIT 4</h3>
+                        <span class="hours">5 Hours</span>
+                    </div>
+                    <h4>Public Speaking I</h4>
+                    <ul>
+                        <li>I learned the fundamentals of effective public speaking, including clear articulation, managing stage anxiety, and adapting tone to suit different audiences. I also understood the importance of confidence and presence while addressing a crowd.</li>
+                        <li>I practiced these skills through JAM sessions and extempore activities, which helped me think and speak spontaneously while maintaining clarity and composure. I also applied feedback from peers and mentors to enhance my delivery style.</li>
+                        <li>I observed significant improvement in my stage presence, fluency, and ability to connect with the audience. Regular practice and constructive feedback boosted my confidence and made my speaking style more natural and engaging.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card takeaway-card">
+                    <div class="unit-header">
+                        <h3>UNIT 5</h3>
+                        <span class="hours">4 Hours</span>
+                    </div>
+                    <h4>Art of Conversation</h4>
+                    <ul>
+                        <li>I learned the key principles of effective interpersonal communication, including the importance of small talk, active listening, and maintaining professional etiquette in different social and formal contexts.</li>
+                        <li>I applied these concepts through interactive activities and practice sessions that focused on initiating, sustaining, and concluding meaningful conversations with clarity and confidence.</li>
+                        <li>I observed that my comfort level in both personal and professional interactions improved noticeably. I became more confident in engaging with others, maintaining a natural flow of dialogue, and building positive connections.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="glass-card contact-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="glass-btn submit-btn">Submit</button>
+                    </form>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/ashutosh-rathour-4a5537324?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon" aria-label="LinkedIn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                        <a href="https://github.com/Ashucode7" target="_blank" class="social-icon" aria-label="GitHub">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="glass-card footer-card">
+                <p>&copy; 2025 | Ashutosh Rathour | Communication Skills E-Portfolio</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    const navLinks = document.querySelector('.nav-links');
+                    const hamburger = document.querySelector('.hamburger');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.style.background = 'rgba(102, 126, 234, 0.3)';
+                navbar.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                const successMsg = document.createElement('div');
+                successMsg.style.cssText = `
+                    background: rgba(76, 175, 80, 0.3);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(76, 175, 80, 0.5);
+                    border-radius: 15px;
+                    padding: 20px;
+                    margin-top: 20px;
+                    text-align: center;
+                    color: #ffffff;
+                    animation: slideIn 0.5s ease;
+                `;
+                successMsg.textContent = `Thank you, ${name}! Your message has been received. I'll get back to you soon at ${email}.`;
+                
+                if (!document.getElementById('customAnimations')) {
+                    const style = document.createElement('style');
+                    style.id = 'customAnimations';
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from {
+                                opacity: 0;
+                                transform: translateY(-20px);
+                            }
+                            to {
+                                opacity: 1;
+                                transform: translateY(0);
+                            }
+                        }
+                        @keyframes fadeOut {
+                            from {
+                                opacity: 1;
+                                transform: translateY(0);
+                            }
+                            to {
+                                opacity: 0;
+                                transform: translateY(-20px);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                const existingMsg = contactForm.querySelector('.success-message');
+                if (existingMsg) {
+                    existingMsg.remove();
+                }
+                
+                successMsg.className = 'success-message';
+                contactForm.appendChild(successMsg);
+                
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    successMsg.style.animation = 'fadeOut 0.5s ease';
+                    setTimeout(() => {
+                        successMsg.remove();
+                    }, 500);
+                }, 5000);
+            });
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    observer.observe(card);
+                }, index * 50);
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.querySelector('.hero-section');
+            
+            if (heroSection && scrolled < window.innerHeight) {
+                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroSection.style.opacity = 1 - (scrolled / window.innerHeight) * 0.5;
+            }
+        });
+
+        const skillCards = document.querySelectorAll('.skill-card');
+        skillCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+                this.style.boxShadow = '0 15px 50px rgba(31, 38, 135, 0.6)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-5px) scale(1)';
+                this.style.boxShadow = '0 12px 40px rgba(31, 38, 135, 0.5)';
+            });
+        });
+
+        let gradientAngle = 135;
+        setInterval(() => {
+            gradientAngle = (gradientAngle + 0.5) % 360;
+            document.body.style.background = `linear-gradient(${gradientAngle}deg, #0f766e 0%, #0891b2 50%, #06b6d4 100%)`;
+            document.body.style.backgroundAttachment = 'fixed';
+        }, 50);
+
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
